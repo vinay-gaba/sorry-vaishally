@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorry, Vaishally 💛</title>
+<style>
+:root{--ink:#3b2a33;--pink:#e8457c;--green:#1f9d63}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);
+background:linear-gradient(160deg,#fff1f5,#ffd9e8,#fff4e0);background-size:300% 300%;animation:bg 12s ease infinite;min-height:100vh;overflow-x:hidden}
+@keyframes bg{50%{background-position:100% 100%}}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0 14px}
+.dots i{width:28px;height:6px;border-radius:9px;background:#f3bcd1;transition:.3s}
+.dots i.on{background:var(--pink)}
+.page{display:none;background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 34px rgba(232,69,124,.18);animation:in .5s}
+.page.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+h1{font-size:2rem;margin:0 0 8px}
+h2{margin:0 0 10px;color:var(--pink);font-size:1.3rem}
+p{line-height:1.6}
+.btn{background:var(--pink);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:1rem;cursor:pointer;font-weight:600;margin-top:10px}
+.btn.ghost{background:#fde3ec;color:var(--pink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.hint{font-size:.85rem;opacity:.7}
+.big{font-size:3rem;text-align:center;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.term{background:#1b1b24;color:#c9f7d8;border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;min-height:210px;line-height:1.7}
+.ok{color:#6df0a3}.dim{color:#8a8aa3}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff0f5;border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;min-height:90px;display:flex;align-items:center;justify-content:center;font-weight:600;transition:.3s}
+.card.flip{background:var(--pink);color:#fff;transform:rotate(-2deg) scale(1.03)}
+.commit{display:flex;gap:10px;padding:10px;border-radius:12px;background:#fff6f9;margin:8px 0;cursor:pointer;border:2px solid transparent}
+.commit.done{border-color:var(--green);background:#eafaf1}
+.hash{font-family:ui-monospace,monospace;background:#ffe0ec;border-radius:6px;padding:2px 6px;font-size:.8rem;color:var(--pink)}
+.opt{display:block;width:100%;text-align:left;background:#fff6f9;border:2px solid #f9d3e1;border-radius:12px;padding:12px;margin:8px 0;font-size:1rem;cursor:pointer}
+.opt.hit{background:#eafaf1;border-color:var(--green)}
+#arena{position:relative;height:260px;background:#fff6f9;border-radius:16px;overflow:hidden;touch-action:manipulation}
+.target{position:absolute;font-size:34px;cursor:pointer;user-select:none;transition:left .6s,top .6s}
+.bar{height:14px;background:#fde3ec;border-radius:9px;overflow:hidden;margin-top:10px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,#ff8fb3,var(--pink));transition:.3s}
+.heart{position:fixed;top:-30px;font-size:24px;pointer-events:none;animation:fall linear forwards;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#ask{text-align:center;min-height:170px}
+#final{display:none}
+.sig{font-weight:700;color:var(--pink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="dots" id="dots"></div>
+
+<!-- 1 -->
+<div class="page" id="p0">
+  <div class="big">🙇‍♂️</div>
+  <h1>Hey Vaishally 👋</h1>
+  <p id="typed"></p>
+  <button class="btn" onclick="nav(1)">Okay, I'm listening 💛</button>
+</div>
+
+<!-- 2 -->
+<div class="page" id="p1">
+  <h2>🤖 SorryAgent v2.0 is running...</h2>
+  <div class="term" id="term"></div>
+  <p class="hint">(Yes, I built an AI agent just to say sorry. Peak developer behaviour.)</p>
+  <div class="nav"><button class="btn ghost" onclick="nav(0)">← Back</button><button class="btn" id="n1" disabled onclick="nav(2)">Next →</button></div>
+</div>
+
+<!-- 3 -->
+<div class="page" id="p2">
+  <h2>✨ Things I genuinely like about you</h2>
+  <p>Tap every card. (There's no wrong answer, only right ones.)</p>
+  <div class="cards" id="cards"></div>
+  <p class="hint" id="cardhint">0 / 6 opened</p>
+  <div class="nav"><button class="btn ghost" onclick="nav(1)">← Back</button><button class="btn" id="n2" disabled onclick="nav(3)">Next →</button></div>
+</div>
+
+<!-- 4 -->
+<div class="page" id="p3">
+  <h2>🧠 Quick quiz: what went wrong?</h2>
+  <p><b>Q: Whose mistake was it in our fight?</b></p>
+  <div id="quiz"></div>
+  <p id="quizres" class="hint"></p>
+  <div class="nav"><button class="btn ghost" onclick="nav(2)">← Back</button><button class="btn" id="n3" disabled onclick="nav(4)">Next →</button></div>
+</div>
+
+<!-- 5 -->
+<div class="page" id="p4">
+  <h2>📜 My promises (git commit -m "better Vinay")</h2>
+  <p>Tap each one to merge it into main.</p>
+  <div id="commits"></div>
+  <p class="hint" id="merged">0 / 5 merged</p>
+  <div class="nav"><button class="btn ghost" onclick="nav(3)">← Back</button><button class="btn" id="n4" disabled onclick="nav(5)">Next →</button></div>
+</div>
+
+<!-- 6 -->
+<div class="page" id="p5">
+  <h2>🎮 Mini game: Catch the Hearts</h2>
+  <p>Catch 8 hearts to fill the Forgiveness Meter. They're quick, just like my excuses used to be. 😅</p>
+  <div id="arena"></div>
+  <div class="bar"><div id="fill"></div></div>
+  <p class="hint" id="score">0 / 8 caught</p>
+  <div class="nav"><button class="btn ghost" onclick="nav(4)">← Back</button><button class="btn" id="n5" disabled onclick="nav(6)">Next →</button></div>
+</div>
+
+<!-- 7 -->
+<div class="page" id="p6">
+  <div id="ask">
+    <h2>🥺 The final question</h2>
+    <p style="font-size:1.2rem"><b>Vaishally, will you forgive me?</b></p>
+    <button class="btn" id="yes">Yes 💖</button>
+    <button class="btn" id="no" style="background:#999">No</button>
+    <p class="hint" id="nohint"></p>
+  </div>
+  <div id="final">
+    <div class="big">🥹💛</div>
+    <h2>Thank you, Vaishally</h2>
+    <p id="msg"></p>
+    <p class="sig">— Vinay</p>
+    <button class="btn ghost" onclick="location.reload()">↺ Replay</button>
+  </div>
+</div>
+</div>
+
+<script>
+/* ✏️ EDIT THESE to make it personal */
+const INTRO = "I'm an AI developer, so when I mess up, I don't just text sorry. I deploy it. 🚀 Please give me 3 minutes. Seven small pages. Then you can decide.";
+const LIKES = [
+  ["Your smile 😊","Even over a phone call, I can hear it."],
+  ["Your honesty 🌸","You say what you feel. I respect that."],
+  ["Your patience 🕊️","These 2 months of talking meant a lot."],
+  ["Your laugh 😂","I'm trying to hear it more often."],
+  ["Your family values 🏡","I really admire how you value people."],
+  ["You, just you 💛","Reason enough to say sorry properly."]
+];
+const MY_MESSAGE = "Vaishally, I'm truly sorry. I was wrong in how I handled our fight, and I'm sorry I hurt you. " +
+"I don't want to win arguments with you. I want to understand you. These 2 months of talking have meant a lot to me, " +
+"and I'd like to keep getting to know you, with more patience, better listening and a lot more kindness. " +
+"Thank you for reading this, and for giving me a chance to make it right.";
+
+const $=id=>document.getElementById(id);
+const TOTAL=7; let cur=0;
+$('dots').innerHTML='<i></i>'.repeat(TOTAL);
+function nav(n){
+  cur=n;
+  document.querySelectorAll('.page').forEach((p,i)=>p.classList.toggle('active',i===n));
+  document.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i<=n));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===0) typeIntro();
+  if(n===1) runAgent();
+  if(n===5) spawn();
+}
+function unlock(id){ $(id).disabled=false; hearts(5); }
+
+/* P1 typing */
+let typedOnce=false;
+function typeIntro(){ if(typedOnce) return; typedOnce=true; let i=0;
+  (function t(){ $('typed').textContent=INTRO.slice(0,i++); if(i<=INTRO.length) setTimeout(t,28); })(); }
+
+/* P2 agent */
+const lines=[["$ sorry_agent --target Vaishally --mood upset",""],["> analysing fight logs...","dim"],
+["> root cause: Vinay didn't listen properly","" ],["> ego.exe ........ KILLED","ok"],
+["> listening_module ........ UPGRADED","ok"],["> patience ........ 100% loaded","ok"],
+["> running test_will_not_repeat_mistake()",""],["  PASSED ✅ (Vinay is scared of you 😂)","ok"],
+["> status: SORRY, SINCERELY 💛","ok"]];
+let ran=false;
+function runAgent(){ if(ran) return; ran=true; let i=0;
+  (function nx(){ if(i>=lines.length){unlock('n1');return;}
+    const d=document.createElement('div'); d.className=lines[i][1]; d.textContent=lines[i++][0]; $('term').appendChild(d); setTimeout(nx,700); })(); }
+
+/* P3 cards */
+let opened=0;
+LIKES.forEach(([a,b])=>{ const c=document.createElement('div'); c.className='card'; c.textContent=a;
+  c.onclick=()=>{ if(c.classList.contains('flip')) return; c.classList.add('flip'); c.textContent=b; opened++;
+    $('cardhint').textContent=opened+' / '+LIKES.length+' opened'; hearts(3); if(opened===LIKES.length) unlock('n2'); };
+  $('cards').appendChild(c); });
+
+/* P4 quiz */
+["A) Vaishally","B) Vinay","C) Vinay (definitely)","D) Google says: Vinay"].forEach((t,i)=>{
+  const b=document.createElement('button'); b.className='opt'; b.textContent=t;
+  b.onclick=()=>{ if(i===0){ b.textContent="Nope 😤 Try again (hint: it starts with V and ends with inay)"; return; }
+    b.classList.add('hit'); $('quizres').textContent="Correct! 🎉 Vinay owns it. Every option was right except A."; unlock('n3'); };
+  $('quiz').appendChild(b); });
+
+/* P5 promises */
+const promises=[["a1b2c3d","fix: listen fully before replying"],["e4f5a6b","feat: ask 'how are you feeling?' before 'why?'"],
+["c7d8e9f","refactor: stay calm, leave the ego out"],["1a2b3c4","fix: never let a small fight run long"],["5d6e7f8","feat: more chai/coffee dates ☕ (my treat)"]];
+let merged=0;
+promises.forEach(([h,m])=>{ const d=document.createElement('div'); d.className='commit';
+  d.innerHTML=`<span class="hash">${h}</span><span>${m}</span>`;
+  d.onclick=()=>{ if(d.classList.contains('done')) return; d.classList.add('done'); d.innerHTML+=' ✅'; merged++;
+    $('merged').textContent=merged+' / 5 merged'; hearts(4);
+    if(merged===5){ $('merged').textContent='All merged. Build passing 🎉'; unlock('n4'); } };
+  $('commits').appendChild(d); });
+
+/* P6 game */
+let caught=0, spawned=false;
+function spawn(){ if(spawned) return; spawned=true;
+  const a=$('arena'), t=document.createElement('div'); t.className='target'; t.textContent='💖'; a.appendChild(t);
+  const mv=()=>{ t.style.left=Math.random()*(a.clientWidth-44)+'px'; t.style.top=Math.random()*(a.clientHeight-44)+'px'; };
+  mv(); const iv=setInterval(mv,900);
+  const hit=e=>{ e.preventDefault(); caught++; $('score').textContent=caught+' / 8 caught';
+    $('fill').style.width=(caught/8*100)+'%'; hearts(2); mv();
+    if(caught>=8){ clearInterval(iv); t.remove(); $('score').textContent='Forgiveness Meter: FULL 💯'; unlock('n5'); } };
+  t.addEventListener('touchstart',hit,{passive:false}); t.addEventListener('click',hit); }
+
+/* P7 runaway No */
+let tries=0; const yes=$('yes'), no=$('no');
+const say=["Nice try 😏","Too slow!","The button is scared of you","Are you sure? 🥺","Error 404: 'No' not found","Vinay will bring snacks 🍫"];
+function dodge(e){ e.preventDefault(); tries++;
+  if(tries>=7){ no.style.display='none'; $('nohint').textContent="'No' has resigned. Only Yes is left 😄"; return; }
+  no.style.position='fixed'; no.style.left=Math.random()*(innerWidth-90)+'px'; no.style.top=Math.random()*(innerHeight-50)+'px';
+  yes.style.transform='scale('+(1+tries*0.15)+')'; yes.style.margin=(tries*4)+'px'; $('nohint').textContent=say[tries%say.length]; }
+no.addEventListener('mouseenter',dodge); no.addEventListener('touchstart',dodge,{passive:false}); no.addEventListener('click',dodge);
+yes.onclick=()=>{ $('ask').style.display='none'; $('final').style.display='block'; $('msg').textContent=MY_MESSAGE; hearts(80); };
+
+function hearts(n){ const em=['💖','💛','🌸','✨','💕','🥰'];
+  for(let i=0;i<n;i++){ const h=document.createElement('div'); h.className='heart'; h.textContent=em[Math.floor(Math.random()*em.length)];
+    h.style.left=Math.random()*100+'vw'; h.style.animationDuration=(2+Math.random()*3)+'s'; h.style.animationDelay=Math.random()+'s';
+    document.body.appendChild(h); setTimeout(()=>h.remove(),6500); } }
+
+nav(0);
+</script>
+</body>
+</html>
